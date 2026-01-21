@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Scan History - DCDD System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .back-btn {
+            display: inline-block;
+            padding: 12px 25px;
+            background: white;
+            color: #667eea;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .back-btn:hover {
+            transform: translateX(-5px);
+        }
+
+        header {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            color: #667eea;
+        }
+
+        .table-container {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        thead {
+            background: #667eea;
+            color: white;
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+        }
+
+        td {
+            border-bottom: 1px solid #eee;
+        }
+
+        tbody tr:hover {
+            background: #f9f9f9;
+        }
+
+        .ppe-status {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 600;
+        }
+
+        .status-allowed {
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+
+        .status-defaulter {
+            background: #ffebee;
+            color: #c62828;
+        }
+
+        .missing-items {
+            color: #f44336;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="/" class="back-btn">← Back to Dashboard</a>
+
+        <header>
+            <h1>🔍 Employee Scan History</h1>
+            <p style="color: #666; margin-top: 10px;">Track employee entries and PPE compliance</p>
+        </header>
+
+        <div class="table-container">
+            {% if scans %}
+            <table>
+                <thead>
+                    <tr>
+                        <th>Scan ID</th>
+                        <th>Employee Code</th>
+                        <th>Employee Name</th>
+                        <th>Scan Time</th>
+                        <th>PPE Status</th>
+                        <th>Missing PPE</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for scan in scans %}
+                    <tr>
+                        <td><strong>#{{ scan.scan_id }}</strong></td>
+                        <td>{{ scan.emp_code }}</td>
+                        <td>{{ scan.name }}</td>
+                        <td>{{ scan.scan_time }}</td>
+                        <td>
+                            <span class="ppe-status status-{{ scan.ppe_status|lower }}">
+                                {{ scan.ppe_status }}
+                            </span>
+                        </td>
+                        <td>
+                            {% if scan.missing_ppe %}
+                            <span class="missing-items">{{ scan.missing_ppe }}</span>
+                            {% else %}
+                            <span style="color: #4caf50;">All PPE Present</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            {% else %}
+            <div style="text-align: center; padding: 60px; color: #666;">
+                <div style="font-size: 4em; margin-bottom: 20px;">📋</div>
+                <h3>No Scan History Yet</h3>
+                <p>Scan employee QR codes to see history here</p>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>
